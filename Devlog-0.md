@@ -1,6 +1,6 @@
 Last month I decided to work on [ncJump](https://github.com/Fahien/ncJump), a project with a new engine: [nCine](https://github.com/nCine/nCine), an open-source C++ framework for 2D games developed by [@encelo](https://github.com/encelo).
 
-Some time ago, a bunch of members of the GameLoop community followed [CS50's introduction to game development](https://cs50.harvard.edu/games/2018/), and I though the sequence of games presented in this course could give me a good insight on what kind of game to create.
+Some time ago, a bunch of members of the [GameLoop](https://gameloop.it) community followed [CS50's introduction to game development](https://cs50.harvard.edu/games/2018/), and I though the sequence of games presented in this course could give me a good insight on what kind of game to create.
 
 A couple of developers have already made or started to make the first few games listed by that course. There is [a Pong clone](https://github.com/nCine/ncPong) made by @encelo, a Flappy Bird clone made by [@Vasile](https://github.com/Vasile-Peste), and a Breakout clone under development by [@mat3](). I opted for a Super Mario Bros clone.
 
