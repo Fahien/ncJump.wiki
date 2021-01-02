@@ -6,3 +6,31 @@ An important consideration is that everything is an entity. Characters are entit
 | Graphics | yes |
 | Physics | yes |
 | State | yes |
+
+## Transform
+
+The transform component is simply a wrapper around a `ncine::SceneNode`. Everything else is supposed to be related to this node, so if we want to move the overall entity, we can just update the node of the transform component.
+
+## Physics
+
+The physics component as well as acting as an abstraction layer between the game and Box2D, it holds values like the maximum velocity, jumping strength, and so on.
+
+## Graphics and State
+
+At the base level we have a graphics component with one single image or animation, and a state component with one single state which never changes. These are possibly the most common among the entities of a game.
+
+Now we need to consider the concept of a moving character with states as idle, move, jump, and fall. This state is also very common so we can use a class hierarchy like the following:
+
+| Subclass | states |
+|-|-|
+| SingleState | IDLE |
+| CharacterState | IDLE, MOVE, JUMP, FALL |
+
+It follows that a `CharacterState` class is closely coupled to its related graphics component, which we define as `CharacterGraphics`, so we end up with the following graphics components hierarchy:
+
+| Subclass | graphics |
+|-|-|
+| SingleGraphics | idle |
+| CharacterGraphics | idle, move, jump, fall |
+
+As a final consideration, while a state component should be unique for each entity, a graphics component can be shared between multiple entities, avoiding use to duplicate these kinds of heavy objects. 
