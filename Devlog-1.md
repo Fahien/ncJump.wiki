@@ -21,18 +21,18 @@ The physics component as well as acting as an abstraction layer between the game
 
 At the base level we have a graphics component with one single image or animation, and a state component with one single state which never changes. These are possibly the most common among the entities of a game.
 
-Now we need to consider the concept of a moving character with states as idle, move, jump, and fall. This state is also very common so we can use a class hierarchy like the following:
+Now we need to consider the concept of a moving character with states like idle, move, jump, and fall. This state is also very common so implementing it directly in C++ we end up with the following class hierarchy:
 
 | Subclass | states |
 |-|-|
 | SingleState | IDLE |
 | CharacterState | IDLE, MOVE, JUMP, FALL |
 
-It follows that a `CharacterState` class is closely coupled to its related graphics component, which we define as `CharacterGraphics`, so we end up with the following graphics components hierarchy:
+It follows that a `CharacterState` class is closely coupled to its related graphics component, which we define as `CharacterGraphics`, so the resulting graphics components hierarchy is quite similar to the previous one:
 
 | Subclass | graphics |
 |-|-|
 | SingleGraphics | idle |
 | CharacterGraphics | idle, move, jump, fall |
 
-As a final consideration, while a state component should be unique for each entity, a graphics component can be shared between multiple entities, avoiding use to duplicate these kinds of heavy objects. 
+As a final consideration, while a state component should be unique for each entity, a graphics component could be shared between multiple entities so to avoid duplicating these kinds of heavy objects. 
