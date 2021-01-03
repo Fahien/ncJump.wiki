@@ -11,7 +11,7 @@ An important consideration is that everything is an entity. Characters are entit
 
 #### Transform
 
-The transform component is simply a wrapper around a `ncine::SceneNode`. Everything else is supposed to be related to this node, so if we want to move the overall entity, we can just update the node of the transform component. It is worth mentioning that we use a unique pointer to store the node on the heap to make sure its memory would not move, which is needed as the nCine scene graph works with pointers.
+The transform component is simply a wrapper around a `ncine::SceneNode`. Everything else is supposed to be related to this node, so if we want to move the overall entity, we can just update the node of the transform component. It is worth mentioning that we use a unique pointer to store the node on the heap to make sure its memory would not move. This is needed as the nCine scene graph works with pointers.
 
 #### Physics
 
