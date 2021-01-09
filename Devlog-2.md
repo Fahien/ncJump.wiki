@@ -1,0 +1,1 @@
+Here I am with another devlog. This week I introduced a Camera component, and serialization to load and save to file the state of the game.
