@@ -25,8 +25,8 @@ void to_json(json& j, const T& t);
 void from_json(const json& j, T& t);
 ```
 
-The trickiest part was to make sure that all the `serializable` classes of objects could be default constructed. That means avoiding references as class members and preferring pointers, hence allowing semi-initialized objects while making sure they stay in this state for the shortest period as possible to avoid logic errors or crashes.
+The trickiest part was to make sure that all the _serializable_ classes of objects could be _default constructed_. That means avoiding references as class members and preferring pointers, hence allowing semi-initialized objects while making sure they stay in this state for the shortest period as possible to avoid logic errors or even crashes.
 
-Once all this has been taken care of, I was able to edit the game configuration, the tileset, and the tilemap at runtime, close the game, and re-open it to find everything as it was. That is key to work on the levels of the game, which is going to be another iteration of the development of ncJump.
+Once all this has been taken care of, I was able to edit the game configuration, the tileset, and the tilemap at runtime, close the game, and re-open it to find everything as I set it before. That is key to work on the levels of the game, which is going to be the next iteration of the [ncJump](https://github.com/Fahien/ncJump) development.
 
 [Screenshot here]
