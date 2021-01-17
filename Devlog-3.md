@@ -29,4 +29,4 @@ for (uint32_t i = 0; i < width; ++i) {
 }
 ```
 
-I hoped you enjoyed this devlog. Stay tuned for the next one as I will discuss about dynamic entities!
+I hope you enjoyed this devlog. Stay tuned for the next one as I will discuss about dynamic entities!
