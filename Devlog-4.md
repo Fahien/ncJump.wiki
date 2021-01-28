@@ -12,10 +12,10 @@ Then I realized that something was missing. Tiles and entities could be added an
 
 ## Appetite for Destruction
 
-Not every tile should be destructible, but some of them certainly could and would be a good idea to giving this ability to the player. I started by introducing a flag to determine whether a tile is destructible or not. Then I implemented a *destruction* listener, which is a [Box2D contact listener](https://box2d.org/documentation/classb2_contact_listener.html), responsible of checking impulses generated from collisions between entities. Then this impulse is big enough, both entities destructible flags are checked and added to a list accordingly. This list is processed later on to actually destroy the entities, something that should not be done in the previous step in order to avoid errors while Box2D is processing.
+Not every tile should be destructible, but some of them certainly could, and I supposed it could be a good idea to give this ability to the player. I started by introducing a flag to determine whether a tile is destructible or not. Then I implemented a *destruction* listener, which is a [Box2D contact listener](https://box2d.org/documentation/classb2_contact_listener.html), responsible of checking impulses generated from collisions between entities. When this impulse is big enough, both flags of the entities involved in a collision are checked and, if destructible, added to a list. This list is processed later when the actual destruction happens. This should not be done in the previous step if you want to avoid errors while Box2D is processing its update.
 
-The result is really cool because not only do entities get destroyed after a collision with the main character, but they also get destroyed when colliding heavily between each other.
+The result is really cool because not only do entities get destroyed after a collision with the main character, but they also get destroyed when heavy collisions happen between each other.
 
-Last thing to do was to tweak the threshold for the impulse triggering destructions, and increase manually impulses when the collisions was from a character punching. In technical words, one of the entities is a *character* and the normal of the collision is close to `(0, -1)`.
+After tweaking the threshold for the impulse triggering destructions, last thing to do was to increase manually impulses when the collision involved a character punching. In technical words, when one of the entities is a *character* and the normal of the collision is close to `(0, -1)` destruction is triggered for the other entity.
 
 [Video of tiles getting destroyed]
