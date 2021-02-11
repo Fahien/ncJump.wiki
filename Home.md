@@ -2,3 +2,5 @@
 2. [Everything is entity](devlog-1)
 3. [The smooth and the file](devlog-2)
 4. [Jump and resize](devlog-3)
+5. [Dynamics and destructibles](devlog-4)
+6. [...](devlog-5) 
