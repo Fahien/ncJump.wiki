@@ -3,4 +3,5 @@
 3. [The smooth and the file](devlog-2)
 4. [Jump and resize](devlog-3)
 5. [Dynamics and destructibles](devlog-4)
-6. [...](devlog-5) 
+6. [Push and pull](devlog-5)
+7. [...](devlog-6)
