@@ -1,4 +1,4 @@
-It is finally come the time to add enemies to [the game](https://github.com/Fahien/ncJump), and that translates to [factories](https://en.wikipedia.org/wiki/Factory_method_pattern)!
+The time to add enemies to [the game](https://github.com/Fahien/ncJump) has finally come, and that translates to [factories](https://en.wikipedia.org/wiki/Factory_method_pattern)!
 
 # Factories
 
