@@ -1,8 +1,8 @@
-It is finally come the time to add enemies to the game, and that translates to _factories_!
+It is finally come the time to add enemies to [the game](https://github.com/Fahien/ncJump), and that translates to [factories](https://en.wikipedia.org/wiki/Factory_method_pattern)!
 
 # Factories
 
-An enemy is just another kind of entity, which is the reason the pushed me towards implementing a class which sole responsibility is to create entities: the `EntityFactory`. This factory contains a list of entity _prototypes_ which can selected from the editor and placed into the scene. Under the hood, the prototype is cloned, the clone's is moved at mouse position, and it is added to the entities of the map.
+An enemy is just another kind of entity, which is the reason that pushed me towards implementing a class which sole responsibility is to create entities: the `EntityFactory`. This factory contains a list of entity _prototypes_ which can be selected from the editor and placed into the scene. Under the hood, the prototype is cloned, the clone is moved at mouse position, and it is added to the list of entities of the scene.
 
 [Video of mushrooms placed on the map]
 
@@ -10,18 +10,18 @@ At this point I realized that every clone was duplicating textures, which is som
 
 # Commands
 
-Once I had an enemies in the scene, I began wondering how to make them move. Reusing the state component of the main character sounded OK to me, but so far its movement logic was just checking the input from the gamepad or the keyboard, which meant that player's input would end up moving the main character together with all the enemies. Decoupling was the solution.
+Once I had enemies in the scene, I began wondering how to make them move. Reusing the state component of the main character sounded OK to me, but there was a problem. The movement logic within the state component was directly checking the gamepad and the keyboard, which meant that player's input would move both the main character and all the enemies. [Decoupling](https://en.wikipedia.org/wiki/Coupling_\(computer_programming\)) to the rescue.
 
 ```
-Input -> MoveCommand -> StateComponent
+Input → MoveCommand → StateComponent
 ```
 
-I removed the dependency to the input from the state component, and I introduced the concept of commands. For simplicity, I will just focus on the `MoveCommand`. The state component now is just listening for move commands and, when they are issued, the component inspects the values it holds and updates its state accordingly. Move commands, and possibly other kinds of commands, can be issued by any source: player input, in-game console, scripts, and so on.
+I removed the dependency to the input from the state component, and I introduced the concept of commands. For simplicity, I will just focus on the `MoveCommand`. The state component now is just listening for move commands and, when they are issued, the component inspects the values in a move command and updates its state accordingly. Move commands, and possibly other kinds of commands, can be issued by any source: player input, in-game console, scripts, and so on.
 
 # Scripts
 
-Other engines call these kinds of object _behaviors_, I prefer to stick with the technical term: Script. With this you can indeed model behaviors of entities, like a wandering behavior that I had in mind for my first class of enemies. Ideally it might also be written with a scripting language, like LUA which is supported by the nCine, but it is something I will explore in the future.
+Other engines may use terms like _behaviors_, but I prefer to stick with the technical term: _script_. With this you can indeed model behaviors of entities, like a wandering behavior that I had in mind for my first class of enemies. Ideally it might also be written with a scripting language, like [LUA](https://www.lua.org/) which is supported by the nCine, but that is something I will maybe explore in the future.
 
-I wrote down a couple of line for the wandering behavior which should just move the entity to the right or to the left until an obstacle is encountered, and then it should turn back and continue as a loop. The result is quite interesting, but I believe it can be further improved.
+I wrote down a couple of line for the wandering behavior which should just move the entity to the right or to the left until an obstacle is encountered, and then it should turn back and continue in a loop. The result is quite interesting, but I believe it can be further improved. Bye for now!
 
 [Video of mushrooms moving all over the place] 
