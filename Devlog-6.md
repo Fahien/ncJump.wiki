@@ -1,4 +1,4 @@
-It is finally come the time to add enemies to the game, and that translates to:
+It is finally come the time to add enemies to the game, and that translates to _factories_!
 
 # Factories
 
