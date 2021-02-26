@@ -4,4 +4,5 @@
 4. [Jump and resize](devlog-3)
 5. [Dynamics and destructibles](devlog-4)
 6. [Push and pull](devlog-5)
-7. [...](devlog-6)
+7. [Enemies, factories, commands, and scripts](devlog-6)
+8. [...](devlog-7)
