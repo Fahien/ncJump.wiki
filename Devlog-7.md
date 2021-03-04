@@ -7,3 +7,5 @@
 ## Initial position
 
 ## Definitions and factories
+
+## CI and automatic deploy
