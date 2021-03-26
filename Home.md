@@ -5,4 +5,5 @@
 5. [Dynamics and destructibles](devlog-4)
 6. [Push and pull](devlog-5)
 7. [Enemies, factories, commands, and scripts](devlog-6)
-8. [...](devlog-7)
+8. [Dying and deploying](devlog-7)
+9. [...](devlog-8)
